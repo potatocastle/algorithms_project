@@ -4,16 +4,14 @@
   <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">실행 시간(전처리+검색) 중앙값, log–log. 기울기 ≈ 1 이면 선형</text>
   <line x1="78.0" y1="362.0" x2="696.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
   <text x="68.0" y="366.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.0001</text>
-  <line x1="78.0" y1="304.4" x2="696.0" y2="304.4" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="308.4" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.001</text>
-  <line x1="78.0" y1="246.8" x2="696.0" y2="246.8" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="250.8" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.01</text>
-  <line x1="78.0" y1="189.2" x2="696.0" y2="189.2" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="193.2" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.1</text>
-  <line x1="78.0" y1="131.6" x2="696.0" y2="131.6" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="135.6" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
+  <line x1="78.0" y1="290.0" x2="696.0" y2="290.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="294.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.001</text>
+  <line x1="78.0" y1="218.0" x2="696.0" y2="218.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="222.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.01</text>
+  <line x1="78.0" y1="146.0" x2="696.0" y2="146.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="150.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0.1</text>
   <line x1="78.0" y1="74.0" x2="696.0" y2="74.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">10</text>
+  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
   <line x1="78.0" y1="74.0" x2="78.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
   <text x="78.0" y="380.0" font-size="10.5" fill="#6e7781" text-anchor="middle" font-weight="400">1,000</text>
   <line x1="284.0" y1="74.0" x2="284.0" y2="362.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="2 4"/>
@@ -26,24 +24,24 @@
   <line x1="78.0" y1="74.0" x2="78.0" y2="362.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
   <text x="387.0" y="406.0" font-size="11.5" fill="#6e7781" text-anchor="middle" font-weight="400">텍스트 길이 n</text>
   <text x="20.0" y="60.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">시간(ms)</text>
-  <polyline points="78.0,307.7 284.0,243.1 490.0,197.5 696.0,126.5" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="78.0" cy="307.7" r="3.4" fill="#0072B2"/>
-  <circle cx="284.0" cy="243.1" r="3.4" fill="#0072B2"/>
-  <circle cx="490.0" cy="197.5" r="3.4" fill="#0072B2"/>
-  <circle cx="696.0" cy="126.5" r="3.4" fill="#0072B2"/>
-  <text x="690.0" y="115.5" font-size="11" fill="#0072B2" text-anchor="end" font-weight="600">기울기 1.02</text>
-  <polyline points="78.0,310.6 284.0,245.7 490.0,197.7 696.0,137.1" fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="78.0" cy="310.6" r="3.4" fill="#E69F00"/>
-  <circle cx="284.0" cy="245.7" r="3.4" fill="#E69F00"/>
-  <circle cx="490.0" cy="197.7" r="3.4" fill="#E69F00"/>
-  <circle cx="696.0" cy="137.1" r="3.4" fill="#E69F00"/>
-  <text x="690.0" y="126.1" font-size="11" fill="#E69F00" text-anchor="end" font-weight="600">기울기 0.99</text>
-  <polyline points="78.0,326.2 284.0,296.2 490.0,229.3 696.0,162.4" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="78.0" cy="326.2" r="3.4" fill="#009E73"/>
-  <circle cx="284.0" cy="296.2" r="3.4" fill="#009E73"/>
-  <circle cx="490.0" cy="229.3" r="3.4" fill="#009E73"/>
-  <circle cx="696.0" cy="162.4" r="3.4" fill="#009E73"/>
-  <text x="690.0" y="151.4" font-size="11" fill="#009E73" text-anchor="end" font-weight="600">기울기 0.97</text>
+  <polyline points="78.0,301.4 284.0,221.6 490.0,158.3 696.0,87.8" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="301.4" r="3.4" fill="#0072B2"/>
+  <circle cx="284.0" cy="221.6" r="3.4" fill="#0072B2"/>
+  <circle cx="490.0" cy="158.3" r="3.4" fill="#0072B2"/>
+  <circle cx="696.0" cy="87.8" r="3.4" fill="#0072B2"/>
+  <text x="690.0" y="76.8" font-size="11" fill="#0072B2" text-anchor="end" font-weight="600">기울기 0.98</text>
+  <polyline points="78.0,307.4 284.0,227.9 490.0,163.8 696.0,95.9" fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="307.4" r="3.4" fill="#E69F00"/>
+  <circle cx="284.0" cy="227.9" r="3.4" fill="#E69F00"/>
+  <circle cx="490.0" cy="163.8" r="3.4" fill="#E69F00"/>
+  <circle cx="696.0" cy="95.9" r="3.4" fill="#E69F00"/>
+  <text x="690.0" y="84.9" font-size="11" fill="#E69F00" text-anchor="end" font-weight="600">기울기 0.97</text>
+  <polyline points="78.0,326.1 284.0,286.0 490.0,200.6 696.0,122.4" fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="78.0" cy="326.1" r="3.4" fill="#009E73"/>
+  <circle cx="284.0" cy="286.0" r="3.4" fill="#009E73"/>
+  <circle cx="490.0" cy="200.6" r="3.4" fill="#009E73"/>
+  <circle cx="696.0" cy="122.4" r="3.4" fill="#009E73"/>
+  <text x="690.0" y="111.4" font-size="11" fill="#009E73" text-anchor="end" font-weight="600">기울기 0.97</text>
   <line x1="78.0" y1="386.0" x2="100.0" y2="386.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
   <circle cx="89.0" cy="386.0" r="3" fill="#0072B2"/>
   <text x="106.0" y="390.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">naive</text>

@@ -4,36 +4,38 @@
   <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">σ = 2 · 4 · (영어 약 70)</text>
   <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
   <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0</text>
-  <line x1="78.0" y1="287.0" x2="696.0" y2="287.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="291.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">2</text>
-  <line x1="78.0" y1="216.0" x2="696.0" y2="216.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="220.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">4</text>
-  <line x1="78.0" y1="145.0" x2="696.0" y2="145.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="149.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">6</text>
+  <line x1="78.0" y1="301.2" x2="696.0" y2="301.2" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="305.2" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">1</text>
+  <line x1="78.0" y1="244.4" x2="696.0" y2="244.4" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="248.4" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">2</text>
+  <line x1="78.0" y1="187.6" x2="696.0" y2="187.6" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="191.6" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">3</text>
+  <line x1="78.0" y1="130.8" x2="696.0" y2="130.8" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="134.8" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">4</text>
   <line x1="78.0" y1="74.0" x2="696.0" y2="74.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
-  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">8</text>
+  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">5</text>
   <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
   <text x="20.0" y="60.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">시간(ms)</text>
-  <rect x="124.0" y="129.6" width="35.0" height="228.4" fill="#0072B2"/>
-  <text x="141.5" y="124.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">6.4</text>
-  <rect x="162.0" y="119.9" width="35.0" height="238.1" fill="#E69F00"/>
-  <text x="179.5" y="114.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">6.7</text>
-  <rect x="200.0" y="298.8" width="35.0" height="59.2" fill="#009E73"/>
-  <text x="217.5" y="293.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.7</text>
+  <rect x="124.0" y="77.5" width="35.0" height="280.5" fill="#0072B2"/>
+  <text x="141.5" y="72.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">4.9</text>
+  <rect x="162.0" y="127.6" width="35.0" height="230.4" fill="#E69F00"/>
+  <text x="179.5" y="122.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">4.1</text>
+  <rect x="200.0" y="295.6" width="35.0" height="62.4" fill="#009E73"/>
+  <text x="217.5" y="290.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.1</text>
   <text x="181.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">2글자 σ=2</text>
-  <rect x="330.0" y="219.2" width="35.0" height="138.8" fill="#0072B2"/>
-  <text x="347.5" y="214.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.9</text>
-  <rect x="368.0" y="207.7" width="35.0" height="150.3" fill="#E69F00"/>
-  <text x="385.5" y="202.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">4.2</text>
-  <rect x="406.0" y="323.9" width="35.0" height="34.1" fill="#009E73"/>
-  <text x="423.5" y="318.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.959</text>
+  <rect x="330.0" y="179.4" width="35.0" height="178.6" fill="#0072B2"/>
+  <text x="347.5" y="174.4" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.1</text>
+  <rect x="368.0" y="167.6" width="35.0" height="190.4" fill="#E69F00"/>
+  <text x="385.5" y="162.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.4</text>
+  <rect x="406.0" y="316.4" width="35.0" height="41.6" fill="#009E73"/>
+  <text x="423.5" y="311.4" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.732</text>
   <text x="387.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">DNA σ=4</text>
-  <rect x="536.0" y="314.5" width="35.0" height="43.5" fill="#0072B2"/>
-  <text x="553.5" y="309.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.2</text>
-  <rect x="574.0" y="329.5" width="35.0" height="28.5" fill="#E69F00"/>
-  <text x="591.5" y="324.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.802</text>
-  <rect x="612.0" y="347.7" width="35.0" height="10.3" fill="#009E73"/>
-  <text x="629.5" y="342.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.291</text>
+  <rect x="536.0" y="321.5" width="35.0" height="36.5" fill="#0072B2"/>
+  <text x="553.5" y="316.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.643</text>
+  <rect x="574.0" y="329.8" width="35.0" height="28.2" fill="#E69F00"/>
+  <text x="591.5" y="324.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.496</text>
+  <rect x="612.0" y="345.9" width="35.0" height="12.1" fill="#009E73"/>
+  <text x="629.5" y="340.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.213</text>
   <text x="593.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">영어</text>
   <line x1="78.0" y1="390.0" x2="100.0" y2="390.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
   <circle cx="89.0" cy="390.0" r="3" fill="#0072B2"/>

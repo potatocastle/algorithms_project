@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <rect width="720" height="420" fill="#fbfbf9"/>
+  <text x="20.0" y="30.0" font-size="16" fill="#24292f" text-anchor="start" font-weight="600">BM 전체에서 이동을 정한 규칙 — DNA (n = 10⁶, 잘라낸 패턴)</text>
+  <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">어긋날 때마다 두 규칙 중 더 멀리 간 쪽을 셌다 (%)</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0</text>
+  <line x1="78.0" y1="287.0" x2="696.0" y2="287.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="291.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">20</text>
+  <line x1="78.0" y1="216.0" x2="696.0" y2="216.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="220.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">40</text>
+  <line x1="78.0" y1="145.0" x2="696.0" y2="145.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="149.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">60</text>
+  <line x1="78.0" y1="74.0" x2="696.0" y2="74.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">80</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
+  <text x="20.0" y="60.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">비율(%)</text>
+  <rect x="102.6" y="178.5" width="32.1" height="179.5" fill="#D55E00"/>
+  <text x="118.6" y="173.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">51</text>
+  <rect x="137.7" y="272.2" width="32.1" height="85.8" fill="#56B4E9"/>
+  <text x="153.8" y="267.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">24</text>
+  <rect x="172.8" y="268.3" width="32.1" height="89.7" fill="#999999"/>
+  <text x="188.9" y="263.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">25</text>
+  <text x="155.2" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">m = 4</text>
+  <rect x="257.1" y="181.1" width="32.1" height="176.9" fill="#D55E00"/>
+  <text x="273.1" y="176.1" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">50</text>
+  <rect x="292.2" y="268.7" width="32.1" height="89.3" fill="#56B4E9"/>
+  <text x="308.2" y="263.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">25</text>
+  <rect x="327.3" y="269.3" width="32.1" height="88.7" fill="#999999"/>
+  <text x="343.4" y="264.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">25</text>
+  <text x="309.8" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">m = 16</text>
+  <rect x="411.6" y="155.9" width="32.1" height="202.1" fill="#D55E00"/>
+  <text x="427.6" y="150.9" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">57</text>
+  <rect x="446.7" y="310.7" width="32.1" height="47.3" fill="#56B4E9"/>
+  <text x="462.8" y="305.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">13</text>
+  <rect x="481.8" y="252.5" width="32.1" height="105.5" fill="#999999"/>
+  <text x="497.9" y="247.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">30</text>
+  <text x="464.2" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">m = 64</text>
+  <rect x="566.1" y="139.1" width="32.1" height="218.9" fill="#D55E00"/>
+  <text x="582.1" y="134.1" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">62</text>
+  <rect x="601.2" y="331.4" width="32.1" height="26.6" fill="#56B4E9"/>
+  <text x="617.2" y="326.4" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">7</text>
+  <rect x="636.3" y="248.5" width="32.1" height="109.5" fill="#999999"/>
+  <text x="652.4" y="243.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">31</text>
+  <text x="618.8" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">m = 256</text>
+  <line x1="78.0" y1="390.0" x2="100.0" y2="390.0" stroke="#D55E00" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="89.0" cy="390.0" r="3" fill="#D55E00"/>
+  <text x="106.0" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">나쁜 문자 승</text>
+  <line x1="197.2" y1="390.0" x2="219.2" y2="390.0" stroke="#56B4E9" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="208.2" cy="390.0" r="3" fill="#56B4E9"/>
+  <text x="225.2" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">착한 접미사 승</text>
+  <line x1="328.4" y1="390.0" x2="350.4" y2="390.0" stroke="#999999" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="339.4" cy="390.0" r="3" fill="#999999"/>
+  <text x="356.4" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">동점</text>
+</svg>

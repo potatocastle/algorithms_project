@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <rect width="720" height="420" fill="#fbfbf9"/>
+  <text x="20.0" y="30.0" font-size="16" fill="#24292f" text-anchor="start" font-weight="600">실행 시간 (n = 10⁶, m = 256, 잘라낸 패턴)</text>
+  <text x="20.0" y="50.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">2글자에서 나쁜 문자 규칙만 쓰면 단순 비교보다도 느려진다</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="362.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">0</text>
+  <line x1="78.0" y1="287.0" x2="696.0" y2="287.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="291.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">2</text>
+  <line x1="78.0" y1="216.0" x2="696.0" y2="216.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="220.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">4</text>
+  <line x1="78.0" y1="145.0" x2="696.0" y2="145.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="149.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">6</text>
+  <line x1="78.0" y1="74.0" x2="696.0" y2="74.0" stroke="#dfe1e4" stroke-width="1" stroke-dasharray="none"/>
+  <text x="68.0" y="78.0" font-size="10.5" fill="#6e7781" text-anchor="end" font-weight="400">8</text>
+  <line x1="78.0" y1="358.0" x2="696.0" y2="358.0" stroke="#6e7781" stroke-width="1" stroke-dasharray="none"/>
+  <text x="20.0" y="60.0" font-size="11.5" fill="#6e7781" text-anchor="start" font-weight="400">시간(ms)</text>
+  <rect x="100.5" y="330.5" width="29.2" height="27.5" fill="#009E73"/>
+  <text x="115.1" y="325.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.776</text>
+  <rect x="132.7" y="107.2" width="29.2" height="250.8" fill="#D55E00"/>
+  <text x="147.3" y="102.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">7.1</text>
+  <rect x="164.9" y="330.5" width="29.2" height="27.5" fill="#56B4E9"/>
+  <text x="179.5" y="325.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.774</text>
+  <rect x="197.1" y="158.6" width="29.2" height="199.4" fill="#8c4799"/>
+  <text x="211.7" y="153.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">5.6</text>
+  <rect x="229.3" y="192.7" width="29.2" height="165.3" fill="#0072B2"/>
+  <text x="243.9" y="187.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">4.7</text>
+  <text x="181.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">2글자</text>
+  <rect x="306.5" y="334.8" width="29.2" height="23.2" fill="#009E73"/>
+  <text x="321.1" y="329.8" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.654</text>
+  <rect x="338.7" y="285.6" width="29.2" height="72.4" fill="#D55E00"/>
+  <text x="353.3" y="280.6" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">2.0</text>
+  <rect x="370.9" y="342.3" width="29.2" height="15.7" fill="#56B4E9"/>
+  <text x="385.5" y="337.3" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.442</text>
+  <rect x="403.1" y="294.5" width="29.2" height="63.5" fill="#8c4799"/>
+  <text x="417.7" y="289.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">1.8</text>
+  <rect x="435.3" y="247.5" width="29.2" height="110.5" fill="#0072B2"/>
+  <text x="449.9" y="242.5" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">3.1</text>
+  <text x="387.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">DNA</text>
+  <rect x="512.5" y="353.7" width="29.2" height="4.3" fill="#009E73"/>
+  <text x="527.1" y="348.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.122</text>
+  <rect x="544.7" y="353.2" width="29.2" height="4.8" fill="#D55E00"/>
+  <text x="559.3" y="348.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.136</text>
+  <rect x="576.9" y="322.7" width="29.2" height="35.3" fill="#56B4E9"/>
+  <text x="591.5" y="317.7" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.994</text>
+  <rect x="609.1" y="354.1" width="29.2" height="3.9" fill="#8c4799"/>
+  <text x="623.7" y="349.1" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.109</text>
+  <rect x="641.3" y="333.2" width="29.2" height="24.8" fill="#0072B2"/>
+  <text x="655.9" y="328.2" font-size="9.5" fill="#6e7781" text-anchor="middle" font-weight="400">0.698</text>
+  <text x="593.0" y="376.0" font-size="11.5" fill="#24292f" text-anchor="middle" font-weight="400">영어</text>
+  <line x1="78.0" y1="390.0" x2="100.0" y2="390.0" stroke="#009E73" stroke-width="2.4" stroke-dasharray="2 3"/>
+  <circle cx="89.0" cy="390.0" r="3" fill="#009E73"/>
+  <text x="106.0" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">BM 전체</text>
+  <line x1="167.8" y1="390.0" x2="189.8" y2="390.0" stroke="#D55E00" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="178.8" cy="390.0" r="3" fill="#D55E00"/>
+  <text x="195.8" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">나쁜 문자만</text>
+  <line x1="280.4" y1="390.0" x2="302.4" y2="390.0" stroke="#56B4E9" stroke-width="2.4" stroke-dasharray="7 4"/>
+  <circle cx="291.4" cy="390.0" r="3" fill="#56B4E9"/>
+  <text x="308.4" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">착한 접미사만</text>
+  <line x1="405.0" y1="390.0" x2="427.0" y2="390.0" stroke="#8c4799" stroke-width="2.4" stroke-dasharray="4 2 1 2"/>
+  <circle cx="416.0" cy="390.0" r="3" fill="#8c4799"/>
+  <text x="433.0" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">Horspool</text>
+  <line x1="503.8" y1="390.0" x2="525.8" y2="390.0" stroke="#0072B2" stroke-width="2.4" stroke-dasharray="none"/>
+  <circle cx="514.8" cy="390.0" r="3" fill="#0072B2"/>
+  <text x="531.8" y="394.0" font-size="11.5" fill="#24292f" text-anchor="start" font-weight="400">단순 비교(본 실험)</text>
+</svg>

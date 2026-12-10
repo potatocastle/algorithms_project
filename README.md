@@ -1,209 +1,173 @@
-# algorithm-env
+# 부분 문자열 검색, 세 방식은 어디서 갈리는가
 
-2026-2 **고급알고리즘**(SIT2001-01)의 **실습 환경 template**입니다.
-컴파일러와 Python이 들어 있는 컨테이너, `src`/`tests` 뼈대, 그리고 그것이
-실제로 도는지 보여 주는 정렬 예제 하나가 들어 있습니다.
+2026-2 **고급알고리즘** 개인프로젝트 · 2026193015 김지성
 
-- 강의 자료: [lec-algorithm.github.io/lecture](https://lec-algorithm.github.io/lecture/)
-- 강의 예제 코드: [lec-algorithm/algorithm-code](https://github.com/lec-algorithm/algorithm-code)
-- 시각화 자료: [lec-algorithm/algorithm-viz](https://github.com/lec-algorithm/algorithm-viz)
+길이 n인 텍스트 T에서 길이 m인 패턴 P가 나타나는 **모든 시작 위치**(겹치는 출현 포함)를
+찾는 문제를, **단순 비교 · KMP · 보이어-무어** 세 방식으로 풀고 **같은 언어(C11)·같은
+입력·같은 시계·같은 정확성 검사**로 비교한다.
 
-## 언제 쓰나
+- 측정 요약 (자동 생성): [results/summary.md](results/summary.md)
+- 보고서 원고: [report/REPORT.md](report/REPORT.md)
+- 원본 측정값: [results/results.csv](results/results.csv) · 측정 환경: [results/env.txt](results/env.txt)
 
-이 저장소는 **새 저장소의 출발점**입니다. 상단의 **Use this template**을 눌러
-자기 계정에 사본을 만들고 거기서 작업하세요.
+## 빠르게 돌려 보기
 
-- **과제**를 낼 때
-- **개인프로젝트**를 시작할 때 (수업계획서상 GitHub 저장소 제출이 필수입니다)
-- 알고리즘 코드를 돌려 볼 환경이 필요할 때
-
-수업에서 다루는 예제 코드는 여기가 아니라 `algorithm-code`에 있습니다.
-그쪽은 매주 새 주제가 추가되므로, 복사하지 말고 저장소에서 바로 Codespace를
-만들거나 클론해서 `git pull`로 받으세요.
-
-## 준비물
-
-**GitHub 계정 하나면 됩니다.** 로컬에서 돌리려면 Git과 Docker가 필요합니다.
-컴파일러와 Python은 컨테이너 이미지 안에 들어 있어 따로 설치하지 않습니다.
-
-## 시작하기 (권장): Codespaces
-
-1. 이 저장소 상단의 **Use this template** → **Create a new repository**
-2. 저장소 이름을 정합니다 (예: `algorithms-hw1`, `my-algorithm-project`)
-3. 만들어진 **내 저장소**에서 **Code** → **Codespaces** 탭
-4. **Create codespace on main**
-
-잠시 기다리면 브라우저에 VS Code가 뜹니다. **그 터미널이 곧 컨테이너 안**이므로
-바로 아래 [돌려보기](#돌려보기)로 넘어가면 됩니다.
-
-## 로컬에서 하기
-
-위와 같이 **내 저장소를 먼저 만든 뒤** 그것을 클론합니다.
+컨테이너(아래 [환경](#환경)) 안에서, **저장소 루트**에서 친다.
 
 ```sh
-git clone https://github.com/<본인 계정>/<내 저장소>.git
-cd <내 저장소>
-docker compose up -d
-docker compose exec lab bash
+make test          # 유닛 테스트 39개 — 세 방식의 정확성과 비교 카운터 검사
+make run           # n = 10^6 조합의 비교 표 (약 30초)
+make all-results   # 전체 측정 → CSV → 그래프·요약 표 (약 1분)
 ```
 
-처음 한 번은 이미지를 받느라 몇 분 걸립니다. 이후에는 몇 초면 뜹니다.
-**이후 모든 `docker compose` 명령은 이 폴더에서 칩니다.**
-
-VS Code를 쓴다면 Dev Containers 확장의 **Reopen in Container**를 골라도
-됩니다. Codespaces와 같은 설정을 씁니다.
-
-## 돌려보기
-
-컨테이너 안에서 `make` 한 단어면 됩니다.
-
-- 실행
-
-```sh
-make run
-```
-
-- 결과
+`make run` 결과 일부:
 
 ```console
-sorted: 1 2 3 4 5 6 7 8 9 10
-sorted: 1 2 3 4 5 6 7 8 9 10
+[english / random]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1268.07        1017204      1.017         0         0  yes
+kmp               961.80        1017730      1.018      2048         0  yes
+boyerMoore         81.48          11237      0.011      6144         0  yes
 ```
 
-C와 Python 두 구현이 같은 결과를 냅니다.
+## 명령 모음
 
-## 테스트
+| 명령 | 하는 일 | 결과물 |
+| --- | --- | --- |
+| `make test` | 유닛 테스트 (손으로 답을 적은 경우 + 무작위 900회 + 카운터 검사) | 화면 |
+| `make run` | 사람이 읽는 표 (n = 10⁶). `./bench/bench.out --all`이면 모든 n | 화면 |
+| `make bench` | 본 실험 128조합 × 3방식 + 보조 실험, 각 10회 중앙값 | `results/results.csv`, `results/env.txt` |
+| `make bench-nocount` | 비교 카운터를 **빼고** 빌드해 시간만 다시 잼 | `results/results_nocount.csv` |
+| `make reproduce` | 측정을 한 번 더 돌려 첫 측정과 견줌 | `results/reproduce.txt` |
+| `make charts` | CSV로 그래프와 요약 표를 만듦 (측정은 다시 하지 않음) | `results/*.svg`, `results/summary.md` |
+| `make data` | 측정에 쓰인 입력을 파일로 꺼냄 (약 5MB, 커밋하지 않음) | `data/generated/` |
+| `make loc` | 방식별 코드 줄 수 (구현 난이도) | 화면 |
+| `make clean` | 빌드 산출물 정리 | |
 
-- 실행
+측정 프로그램을 직접 부를 수도 있다.
 
 ```sh
-make test
+./bench/bench.out --csv --reps 10 > my_results.csv
 ```
 
-- 결과
+## 무엇을 어떻게 재나 (중간 제출 7장)
 
-```console
-ok    섞인 배열
-ok    이미 정렬된 배열
-ok    역순 배열
-ok    중복이 있는 배열
-ok    원소 하나
-ok    빈 배열
+| 기준 | 무엇을 | 어떻게 |
+| --- | --- | --- |
+| 속도 ① 시간 | 한 번 호출 = **전처리 + 검색** | `clock_gettime(CLOCK_MONOTONIC)`, 10회 **중앙값**. 작은 n은 같은 호출을 `max(1, 10⁶/n)`번 연달아 돌려 나눔 (n으로만 정해져 세 방식이 같음) |
+| 속도 ② 비교 횟수 | 문자 비교 한 번마다 +1 (전처리·검색 따로) | `src/search.h`의 `COUNT_CMP` 매크로. **환경과 무관**해 어디서 돌려도 같은 값 |
+| 메모리 | 전처리 테이블로 `malloc`한 바이트 | 구현이 잡은 크기를 직접 기록 (출력 배열은 셋이 같아 제외) |
+| 입력에 따른 변화 | n, m, 알파벳 크기를 바꿀 때 추세 | log–log 최소제곱 **기울기**로 증가 차수 추정 (`tools/plot.py`) |
+| 구현 난이도 | 주석·빈 줄을 뺀 코드 줄 수 | `tools/loc.py` |
+| 정확성 | 세 방식의 위치 목록 | **매 조합마다** 표준 라이브러리 `strstr`을 한 칸씩 밀며 반복한 결과와 비교. 하나라도 다르면 종료 코드 1 |
 
-6 checks, 0 failures
-...
-Ran 7 tests in 0.001s
+공정하게 재려고 한 것
 
-OK
-```
+- 입력은 조합마다 한 번 만들고 세 방식이 **같은 버퍼**를 읽는다.
+- 측정 전에 방식마다 한 번씩 돌려 데운다 (이때 정확성도 검사).
+- 반복마다 방식의 **실행 순서를 돌린다** (순서 편향 제거).
+- 비교 카운터 자체가 시간에 끼는 영향은 `make bench-nocount`로 따로 확인했다.
 
-테스트가 하나라도 실패하면 `make`가 0이 아닌 코드로 끝납니다. 과제를 내기
-전에 이 명령이 통과하는지 확인하세요.
+## 실험 설계 (중간 제출 8장)
 
-| 명령 | 하는 일 |
+| 항목 | 값 |
 | --- | --- |
-| `make run` | 예제 실행 (C · Python) |
-| `make test` | 유닛 테스트 (C · Python) |
-| `make run-c` · `make run-py` | 한쪽만 실행 |
-| `make test-c` · `make test-py` | 한쪽만 테스트 |
-| `make debug` | 디버그 심볼을 넣어 빌드 |
-| `make clean` | 빌드 산출물 정리 |
+| 텍스트 | 무작위 2글자 `{0,1}` · 무작위 DNA `{A,C,G,T}` · 영어 원문(Moby Dick 앞 n바이트) · 최악 `aⁿ` |
+| 패턴 | 텍스트에서 잘라낸 것(반드시 출현) / 무작위 생성(거의 미출현). 최악 입력에서는 `aᵐ⁻¹b`(꼬리에서 어긋남) / `baᵐ⁻¹`(머리에서 어긋남) |
+| n | 10³, 10⁴, 10⁵, 10⁶ |
+| m | 4, 16, 64, 256 |
+| 조합 | 4 입력 × 4 n × 4 m × 2 패턴 = **128 조합 × 3 방식** |
+| 보조 실험 | `T = aⁿ, P = aᵐ` (모든 위치가 출현) — 보이어-무어의 최악 |
+| 반복 | 조합마다 10회 → 중앙값 (최소·최대도 CSV에 기록) |
+| 난수 | 직접 구현한 xorshift64\*, 씨앗 고정 (`rand()`는 libc마다 수열이 달라 쓰지 않음) |
+| 언어·빌드 | C11, `gcc -std=c11 -Wall -Wextra -O2` |
 
-## VS Code에서 실행·디버그
+## 숫자를 다시 얻을 수 있는가
 
-Codespaces나 Dev Containers로 열었다면 편집기에서 바로 됩니다.
+`make reproduce`로 같은 측정을 두 번 돌려 견준 결과 ([results/reproduce.txt](results/reproduce.txt)):
 
-| 하고 싶은 것 | 방법 |
-| --- | --- |
-| 파일 하나 실행 | 편집기 오른쪽 위 **▶ 버튼** (Code Runner) |
-| 전체 실행 | `Cmd/Ctrl + Shift + B` (기본 빌드 작업이 `make run`) |
-| 테스트 | 명령 팔레트 → **Tasks: Run Test Task** |
-| C 디버그 | `F5` → **C 디버그 (현재 파일)** |
-| Python 디버그 | `F5` → **Python 디버그 (현재 파일)** |
-
-`F5`를 누르면 빌드가 먼저 돌아 심볼이 있는 바이너리를 만들고 디버거가
-붙습니다. 중단점을 걸고 변수를 들여다볼 수 있습니다.
-
-### 파일 하나만 실행·디버그하기
-
-**C 디버그 (현재 파일)**은 열려 있는 `.c` 파일을 그대로 디버깅합니다. 폴더가
-늘어나도 구성을 새로 만들 필요가 없습니다.
-
-같은 폴더의 `.c`를 함께 링크하므로, 구현이 옆 파일에 있어도 됩니다. 대신
-**한 폴더에 `main`은 하나만** 두세요.
-
-터미널에서 직접 부를 수도 있습니다.
-
-```sh
-make src/main.debug.out && ./src/main.debug.out
-```
-
-### ▶ 버튼에 대해
-
-편집기 오른쪽 위의 ▶ 버튼은 **Code Runner** 확장이 제공합니다. C든 Python이든
-열려 있는 파일을 그대로 실행합니다.
-
-두 확장이 각각 ▶ 버튼을 내놓으면 헷갈리므로, C/C++ 확장 쪽은 꺼 두었습니다
-(`C_Cpp.debugShortcut`). 그쪽 버튼은 **파일 하나만** 컴파일해서 이런 오류를
-냅니다.
-
-```console
-undefined reference to `bubbleSort'
-collect2: error: ld returned 1 exit status
-```
-
-Code Runner도 기본 설정 그대로면 같은 문제가 나고, Python은 이미지에 없는
-`python`을 찾습니다. 그래서 `.vscode/settings.json`에서 두 가지를 고쳐
-두었습니다.
-
-- C는 `Makefile`의 `%.out` 규칙을 거쳐 **같은 폴더의 `.c`를 함께** 빌드합니다
-- Python은 `python3`로 실행합니다
-- 출력 패널이 아니라 **터미널**에서 돌립니다. 그래야 `scanf`나 `input()`이 멈추지 않습니다
+- 비교 횟수·메모리·출현 수·정확성: 432행 중 **다른 행 0개** — 어느 기계에서 돌려도 같다.
+- 시간: 두 측정의 비율 중앙값 1.05, 5–95% 구간 0.81–1.34 (n ≥ 10⁵). 공용 클라우드 VM에서
+  잰 값이라 흔들림이 크다. 그래도 **가장 빠른 방식은 144조합 중 138조합에서 같았다**
+  (n ≥ 10⁵에서는 72조합 중 71조합).
+- 시간은 기계마다 다르므로 직접 돌릴 때는 다른 프로그램을 끄고 `make all-results`를 친다.
 
 ## 저장소 구조
 
 ```plaintext
-algorithm-env/
-├── .devcontainer/devcontainer.json  # Codespaces · Dev Containers 설정
-├── compose.yml                      # 실습 컨테이너 (서비스 이름: lab)
-├── Dockerfile                       # gcc · gdb · make · python3 · git
-├── .vscode/                         # 빌드·디버그 설정 (F5, Cmd+Shift+B)
-├── Makefile                         # run · test · debug · clean
-├── src/
-│   ├── sort.h · sort.c              # C 구현
-│   ├── main.c                       # C 실행 예제
-│   ├── sort.py                      # Python 구현
-│   └── main.py                      # Python 실행 예제
-└── tests/
-    ├── test_sort.c                  # C 유닛 테스트 (표준 C만 사용)
-    └── test_sort.py                 # Python 유닛 테스트 (unittest)
+.
+├── src/                      # 검색 구현 (공통 인터페이스로 묶임)
+│   ├── search.h · search.c   # 공통 인터페이스 SearchAlgorithm, 구현 표, 비교 카운터 매크로
+│   ├── naive.c               # 단순 비교
+│   ├── kmp.c                 # KMP
+│   ├── boyer_moore.c         # 보이어-무어 (나쁜 문자 + 착한 접미사)
+│   └── inputs.h · inputs.c   # 입력 생성 (xorshift64*, 고정 씨앗)
+├── bench/bench.c             # 측정: 시간·비교·메모리·정확성 → 표 또는 CSV
+├── tests/test_search.c       # 유닛 테스트 (표준 C만)
+├── data/
+│   ├── moby_dick.txt         # 영어 원문 (Project Gutenberg, 저작권 만료)
+│   └── gen_data.c            # 측정 입력을 파일로 꺼내는 프로그램
+├── tools/
+│   ├── plot.py               # CSV → SVG 그래프 + results/summary.md
+│   ├── svgchart.py           # SVG 그리기 도구 (과제1 샘플에서 가져와 수정)
+│   ├── compare_runs.py       # 두 측정 비교 (재현성)
+│   ├── loc.py                # 코드 줄 수
+│   └── env.sh                # 측정 환경 기록
+├── results/                  # 측정 CSV · 그래프 · 요약 표
+├── report/REPORT.md          # 보고서 원고
+├── Makefile
+└── Dockerfile · compose.yml · .devcontainer/ · .vscode/   # 실습 환경 (algorithm-env 템플릿)
 ```
+
+## 직접 쓴 코드와 가져온 코드
+
+과제 규정("남의 코드는 출처를 적고 어디를 고쳤는지 밝힌다")에 따라 구분한다.
+가져온 파일은 파일 맨 위 주석에 출처와 고친 곳을 적었다.
+
+| 파일 | 구분 | 출처 · 고친 곳 |
+| --- | --- | --- |
+| `src/naive.c` | 직접 작성 | |
+| `src/kmp.c` | 직접 작성 | CLRS 3판 32.4절 의사코드의 흐름을 참고해 C로 새로 씀 (0-기반 색인, 비교 카운터) |
+| `src/boyer_moore.c` | **가져와 수정** | C. Charras & T. Lecroq, *Exact String Matching Algorithms*, Boyer-Moore 장의 C 코드 (<https://www-igm.univ-mlv.fr/~lecroq/string/node14.html>). 고친 곳 7가지(표 malloc·메모리 기록, `unsigned char` 색인, `ptrdiff_t`, 변수 초기화, 출력 배열, 비교 카운터, 인자 순서)를 `[수정]` 주석으로 표시 |
+| `src/search.h` · `search.c` | 직접 작성 | 구현 표 방식은 과제1 샘플 `src/sort.h`의 구조를 따름 (코드는 새로 씀) |
+| `src/inputs.*` | 직접 작성 | xorshift64\* 의 상수는 Vigna(2014) 논문 값 |
+| `bench/bench.c` · `tests/test_search.c` · `data/gen_data.c` | 직접 작성 | |
+| `tools/plot.py` · `compare_runs.py` · `loc.py` · `env.sh` | 직접 작성 | |
+| `tools/svgchart.py` | **가져와 수정** | [lec-algorithm/hw1-sample-2026](https://github.com/lec-algorithm/hw1-sample-2026) `tools/svgchart.py`. 계열 이름·색, 기울기 계산(양 끝점 → 최소제곱), x축 눈금 형식을 고침 (`[수정]` 주석) |
+| `Makefile` | 일부 가져옴 | 샘플 Makefile의 뼈대와 `%.out` 규칙. 측정·그래프 목표는 새로 씀 |
+| `Dockerfile` · `compose.yml` · `.devcontainer/` · `.vscode/` · `.gitignore` | 가져옴 | `algorithm-env` 템플릿(과제1 샘플과 같음) 그대로 |
+
+라이브러리: C 표준 라이브러리(`strstr`, `memcmp`, `malloc`, `clock_gettime`)와 Python 표준
+모듈만 쓴다. `strstr`은 **정답 확인용**으로만 쓰고 비교 대상에는 넣지 않았다.
+
+## 데이터 출처
+
+- `data/moby_dick.txt` — Herman Melville, *Moby Dick* (1851). Project Gutenberg 공개본
+  (NLTK `gutenberg` 말뭉치에 실린 판, 1,242,990바이트, 순수 ASCII). 저작권 만료.
+- 나머지 입력은 모두 `src/inputs.c`가 고정 씨앗으로 생성한다. 개인정보가 든 데이터는 없다.
+
+## 환경
+
+[`algorithm-env`](https://github.com/lec-algorithm/hw1-sample-2026) 템플릿의 컨테이너를 그대로 쓴다
+(gcc · make · python3).
+
+**Codespaces**: 저장소에서 **Code → Codespaces → Create codespace on main**. 뜬 VS Code
+터미널에서 바로 `make test`.
+
+**로컬 (Docker)**:
+
+```sh
+git clone https://github.com/<계정>/<저장소>.git
+cd <저장소>
+docker compose up -d
+docker compose exec lab bash
+make test && make all-results
+```
+
+**Docker 없이**: gcc(C11 지원)·make·python3만 있으면 같은 명령이 돈다 (Linux·macOS).
 
 ## 규약
 
-- **실행 파일은 `*.out`으로 만듭니다.** `.gitignore`가 `*.out`만 걸러내므로,
-  컨테이너에서 컴파일한 Linux 바이너리가 커밋에 섞이지 않습니다.
-- **외부 라이브러리를 쓰지 않습니다.** C는 표준 라이브러리만, Python은 표준
-  모듈만 씁니다. C 테스트도 프레임워크 없이 `assert` 수준으로 직접 씁니다.
-- **C와 Python은 같은 알고리즘을 같은 이름의 함수로 구현합니다.** 언어 차이가
-  알고리즘 차이로 보이지 않게 합니다.
-- 파일명은 각 언어의 관례를 따릅니다. C는 camelCase(`bubbleSort`), Python은
-  snake_case(`bubble_sort`)입니다.
-
-## 자기 코드로 바꾸기
-
-`src`의 버블 정렬은 환경이 도는지 보여 주는 예제일 뿐입니다. 지우고 자기
-코드를 넣으세요. `tests`도 마찬가지입니다. 뼈대(`Makefile`, `src`, `tests`,
-컨테이너 설정)만 남기면 됩니다.
-
-## 변경 기록
-
-버전과 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
-
-## 정리
-
-```sh
-docker compose down
-```
-
-컨테이너를 지워도 코드는 그대로 남습니다.
+- 실행 파일은 `*.out`으로 만들고 `.gitignore`가 걸러낸다.
+- 외부 라이브러리를 쓰지 않는다. 테스트도 프레임워크 없이 표준 C로 쓴다.
+- 함수 이름은 camelCase를 쓴다.

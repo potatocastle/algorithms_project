@@ -1,55 +1,90 @@
-# 빌드와 테스트를 한 단어로 돌리기 위한 Makefile.
-# 컨테이너 안에서 실행한다 (docker compose exec lab bash).
+# 빌드·테스트·측정을 한 단어로 돌리기 위한 Makefile.
+# 컨테이너 안에서 실행한다 (docker compose exec lab bash). 저장소 루트에서 친다.
 #
-#   make run     예제 실행 (C, Python)
-#   make test    유닛 테스트 (C, Python)
-#   make debug   디버그 심볼을 넣어 빌드 (VS Code의 F5가 쓴다)
-#   make clean   빌드 산출물 정리
+#   make test           유닛 테스트 (세 방식 × 정확성·카운터 검사)
+#   make run            사람이 읽는 비교 표 (n = 10^6 조합)
+#   make bench          모든 측정(128조합 × 3방식 + 보조 실험)을 results/results.csv로
+#   make bench-nocount  비교 카운터를 빼고 빌드해 시간만 다시 잰다 → results/results_nocount.csv
+#   make charts         results/*.csv로 그래프(SVG)와 요약 표(results/summary.md)를 만든다
+#   make data           측정에 쓰는 입력을 data/generated/에 파일로 꺼낸다
+#   make loc            구현 난이도: 방식별 코드 줄 수 (주석·빈 줄 제외)
+#   make reproduce      측정을 한 번 더 돌려 results/results_run2.csv와 첫 측정을 견준다
+#   make all-results    bench → bench-nocount → charts 를 한 번에
+#   make clean          빌드 산출물 정리
 #
 # 실행 파일은 `*.out`으로 만든다. .gitignore가 그것만 걸러낸다.
+# (이 파일의 뼈대와 %.out 규칙은 lec-algorithm/hw1-sample-2026의 Makefile에서 가져왔고,
+#  아래 검색 프로젝트용 목표들은 새로 작성했다.)
 
 CC ?= gcc
-CFLAGS ?= -std=c17 -Wall -Wextra -O2
-# 디버그 빌드: 최적화를 끄고 심볼을 남긴다 (VS Code의 F5가 이 결과물을 쓴다).
-# `-I`는 아래 패턴 규칙이 대상 파일의 폴더로 붙인다. 여기서 고정하지 않는다.
-DEBUGFLAGS ?= -std=c17 -Wall -Wextra -g -O0
+# 중간 제출 8장: C11, gcc -O2
+CFLAGS ?= -std=c11 -Wall -Wextra -O2
+DEBUGFLAGS ?= -std=c11 -Wall -Wextra -g -O0
 
-.PHONY: all run run-c run-py test test-c test-py debug clean
+SEARCH_SRC = src/search.c src/naive.c src/kmp.c src/boyer_moore.c src/inputs.c
+SEARCH_HDR = src/search.h src/inputs.h
+
+.PHONY: all run test bench bench-nocount reproduce charts data loc all-results debug clean
 
 all: test
 
-run: run-c run-py
+test: tests/test_search.out
+	@./tests/test_search.out
 
-run-c: src/main.out
-	@./src/main.out
+run: bench/bench.out
+	@./bench/bench.out
 
-run-py:
-	@python3 src/main.py
+bench: bench/bench.out
+	@mkdir -p results
+	@sh tools/env.sh > results/env.txt
+	./bench/bench.out --csv > results/results.csv
+	@echo "results/results.csv 저장 ($$(wc -l < results/results.csv)줄)"
 
-test: test-c test-py
+bench-nocount: bench/bench_nocount.out
+	@mkdir -p results
+	./bench/bench_nocount.out --csv > results/results_nocount.csv
+	@echo "results/results_nocount.csv 저장"
 
-test-c: tests/test_sort.out
-	@./tests/test_sort.out
+reproduce: bench/bench.out
+	./bench/bench.out --csv > results/results_run2.csv
+	@python3 tools/compare_runs.py results/results.csv results/results_run2.csv | tee results/reproduce.txt
 
-test-py:
-	@python3 -m unittest discover -s tests -v
+charts:
+	@python3 tools/plot.py
 
-debug: src/main.debug.out
+data: data/gen_data.out
+	@./data/gen_data.out
 
-# 파일 하나를 그 자리에서 빌드한다. 같은 폴더의 .c를 함께 링크하므로 헤더에
-# 선언만 있고 구현이 옆 파일에 있어도 된다. 대신 **한 폴더에 main은 하나만** 둔다.
-#   %.out        실행용 (Code Runner의 ▶ 버튼이 이 규칙을 부른다)
-#   %.debug.out  디버그용 (VS Code의 "C 디버그 (현재 파일)"이 부른다)
-# 명시 규칙(tests/test_sort.out 등)이 있으면 그쪽이 우선한다.
+loc:
+	@python3 tools/loc.py
+
+all-results: bench bench-nocount charts
+
+bench/bench.out: bench/bench.c $(SEARCH_SRC) $(SEARCH_HDR)
+	$(CC) $(CFLAGS) -Isrc -o $@ bench/bench.c $(SEARCH_SRC)
+
+# 같은 코드를 -DNO_COUNT로: COUNT_CMP가 빈 매크로가 되어 비교 카운터가 사라진다.
+bench/bench_nocount.out: bench/bench.c $(SEARCH_SRC) $(SEARCH_HDR)
+	$(CC) $(CFLAGS) -DNO_COUNT -Isrc -o $@ bench/bench.c $(SEARCH_SRC)
+
+tests/test_search.out: tests/test_search.c $(SEARCH_SRC) $(SEARCH_HDR)
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_search.c $(SEARCH_SRC)
+
+data/gen_data.out: data/gen_data.c src/inputs.c src/inputs.h
+	$(CC) $(CFLAGS) -Isrc -o $@ data/gen_data.c src/inputs.c
+
+debug: bench/bench.debug.out
+
+bench/bench.debug.out: bench/bench.c $(SEARCH_SRC) $(SEARCH_HDR)
+	$(CC) $(DEBUGFLAGS) -Isrc -o $@ bench/bench.c $(SEARCH_SRC)
+
+# VS Code의 "C 디버그 (현재 파일)"·▶ 버튼이 부르는 일반 규칙 (샘플에서 가져옴).
+# 열린 파일이 tests/나 bench/에 있으면 src/의 구현을 함께 링크하도록 고쳤다.
 %.out: %.c
-	$(CC) $(CFLAGS) -I$(@D) -o $@ $(wildcard $(@D)/*.c)
+	$(CC) $(CFLAGS) -Isrc -I$(@D) -o $@ $< $(SEARCH_SRC)
 
 %.debug.out: %.c
-	$(CC) $(DEBUGFLAGS) -I$(@D) -o $@ $(wildcard $(@D)/*.c)
-
-tests/test_sort.out: tests/test_sort.c src/sort.c src/sort.h
-	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_sort.c src/sort.c
+	$(CC) $(DEBUGFLAGS) -Isrc -I$(@D) -o $@ $< $(SEARCH_SRC)
 
 clean:
-	rm -f src/*.out tests/*.out
-	rm -rf src/__pycache__ tests/__pycache__
+	rm -f src/*.out tests/*.out bench/*.out data/*.out

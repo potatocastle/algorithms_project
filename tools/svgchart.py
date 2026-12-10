@@ -6,6 +6,7 @@
 # │   2. line_chart의 "기울기" 라벨: 양 끝 두 점 → 모든 점의 최소제곱 기울기  │
 # │      (log–log 기울기로 증가 차수를 추정하는 것이 이 프로젝트의 기준이라)  │
 # │   3. line_chart에 xtick_fmt 인자 추가 (m 축은 콤마 없이 찍으려고)          │
+# │   4. 범례 간격: 한글은 글자당 폭을 더 크게 잡음 (한글 범례가 겹쳐서)       │
 # │ 나머지(그리기 도구 전부)는 원본 그대로다.                                 │
 # └──────────────────────────────────────────────────────────────────────────┘
 """SVG 그래프를 손으로 그리는 아주 작은 도구 — 표준 모듈만 쓴다.
@@ -139,7 +140,7 @@ def _legend(canvas, names, x, y):
         canvas.line(x, y - 4, x + 22, y - 4, stroke=color, width=2.4, dash=dash)
         canvas.dot(x + 11, y - 4, color, r=3)
         canvas.text(x + 28, y, name, size=11.5)
-        x += 28 + len(name) * 6.6 + 18
+        x += 28 + sum(12.0 if ord(ch) > 127 else 6.6 for ch in name) + 18  # [수정] 4
 
 
 def loglog_slope(xs, ys):

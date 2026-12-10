@@ -87,4 +87,31 @@ bench/bench.debug.out: bench/bench.c $(SEARCH_SRC) $(SEARCH_HDR)
 	$(CC) $(DEBUGFLAGS) -Isrc -I$(@D) -o $@ $< $(SEARCH_SRC)
 
 clean:
-	rm -f src/*.out tests/*.out bench/*.out data/*.out
+	rm -f src/*.out tests/*.out bench/*.out data/*.out extra/bm_rules/*.out
+
+# ---------------------------------------------------------------------------
+# 보조 실험: 보이어-무어의 두 규칙 분리 (extra/bm_rules/, 본 실험과 별개)
+#   make extra-test   변형 네 개의 정확성 + 본 실험 boyerMoore와 같은지
+#   make extra        측정 → extra/bm_rules/results/bm_rules.csv → 그래프·요약
+# 본 실험 코드(src/의 세 방식)는 바꾸지 않고, 입력 생성·카운터만 함께 쓴다.
+# ---------------------------------------------------------------------------
+EXTRA_DIR = extra/bm_rules
+EXTRA_SRC = $(EXTRA_DIR)/bm_variants.c $(SEARCH_SRC)
+EXTRA_HDR = $(EXTRA_DIR)/bm_variants.h $(SEARCH_HDR)
+
+.PHONY: extra extra-test
+
+extra-test: $(EXTRA_DIR)/test_bm_rules.out
+	@./$(EXTRA_DIR)/test_bm_rules.out
+
+extra: $(EXTRA_DIR)/bm_rules_bench.out
+	@mkdir -p $(EXTRA_DIR)/results
+	@sh tools/env.sh > $(EXTRA_DIR)/results/env.txt
+	./$(EXTRA_DIR)/bm_rules_bench.out > $(EXTRA_DIR)/results/bm_rules.csv
+	@python3 $(EXTRA_DIR)/plot_rules.py
+
+$(EXTRA_DIR)/test_bm_rules.out: $(EXTRA_DIR)/test_bm_rules.c $(EXTRA_SRC) $(EXTRA_HDR)
+	$(CC) $(CFLAGS) -Isrc -I$(EXTRA_DIR) -o $@ $(EXTRA_DIR)/test_bm_rules.c $(EXTRA_SRC)
+
+$(EXTRA_DIR)/bm_rules_bench.out: $(EXTRA_DIR)/bm_rules_bench.c $(EXTRA_SRC) $(EXTRA_HDR)
+	$(CC) $(CFLAGS) -Isrc -I$(EXTRA_DIR) -o $@ $(EXTRA_DIR)/bm_rules_bench.c $(EXTRA_SRC)

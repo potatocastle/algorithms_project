@@ -9,6 +9,7 @@
 - 측정 요약 (자동 생성): [results/summary.md](results/summary.md)
 - 보고서 원고: [report/REPORT.md](report/REPORT.md)
 - 원본 측정값: [results/results.csv](results/results.csv) · 측정 환경: [results/env.txt](results/env.txt)
+- 보조 실험 (본 실험과 별개): [extra/bm_rules/README.md](extra/bm_rules/README.md) — 보이어-무어의 두 규칙을 따로 잼
 
 ## 빠르게 돌려 보기
 
@@ -42,6 +43,7 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 | `make charts` | CSV로 그래프와 요약 표를 만듦 (측정은 다시 하지 않음) | `results/*.svg`, `results/summary.md` |
 | `make data` | 측정에 쓰인 입력을 파일로 꺼냄 (약 5MB, 커밋하지 않음) | `data/generated/` |
 | `make loc` | 방식별 코드 줄 수 (구현 난이도) | 화면 |
+| `make extra-test` · `make extra` | 보조 실험: 보이어-무어 규칙별 변형의 테스트 · 측정 | `extra/bm_rules/results/` |
 | `make clean` | 빌드 산출물 정리 | |
 
 측정 프로그램을 직접 부를 수도 있다.
@@ -115,6 +117,7 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 │   └── env.sh                # 측정 환경 기록
 ├── results/                  # 측정 CSV · 그래프 · 요약 표
 ├── report/REPORT.md          # 보고서 원고
+├── extra/bm_rules/           # 보조 실험: 보이어-무어 두 규칙 분리 (자체 README·결과)
 ├── Makefile
 └── Dockerfile · compose.yml · .devcontainer/ · .vscode/   # 실습 환경 (algorithm-env 템플릿)
 ```
@@ -133,7 +136,8 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 | `src/inputs.*` | 직접 작성 | xorshift64\* 의 상수는 Vigna(2014) 논문 값 |
 | `bench/bench.c` · `tests/test_search.c` · `data/gen_data.c` | 직접 작성 | |
 | `tools/plot.py` · `compare_runs.py` · `loc.py` · `env.sh` | 직접 작성 | |
-| `tools/svgchart.py` | **가져와 수정** | [lec-algorithm/hw1-sample-2026](https://github.com/lec-algorithm/hw1-sample-2026) `tools/svgchart.py`. 계열 이름·색, 기울기 계산(양 끝점 → 최소제곱), x축 눈금 형식을 고침 (`[수정]` 주석) |
+| `tools/svgchart.py` | **가져와 수정** | [lec-algorithm/hw1-sample-2026](https://github.com/lec-algorithm/hw1-sample-2026) `tools/svgchart.py`. 계열 이름·색, 기울기 계산(양 끝점 → 최소제곱), x축 눈금 형식, 한글 범례 간격을 고침 (`[수정]` 주석) |
+| `extra/bm_rules/*` | 일부 가져와 수정 | 보조 실험. Charras & Lecroq의 BM·Horspool 코드를 가져와 수정한 부분과 직접 쓴 부분의 구분은 [extra/bm_rules/README.md](extra/bm_rules/README.md)의 출처 표 |
 | `Makefile` | 일부 가져옴 | 샘플 Makefile의 뼈대와 `%.out` 규칙. 측정·그래프 목표는 새로 씀 |
 | `Dockerfile` · `compose.yml` · `.devcontainer/` · `.vscode/` · `.gitignore` | 가져옴 | `algorithm-env` 템플릿(과제1 샘플과 같음) 그대로 |
 

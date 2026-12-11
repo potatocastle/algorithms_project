@@ -1,0 +1,7 @@
+pattern_from_n,pattern,first_char_freq,algo,ms,compares_per_n,ns_per_compare
+1000000,"e, suspended fro",0.093,naive,1.659,1.0979,1.51
+1000000,"e, suspended fro",0.093,kmp,1.726,1.0932,1.58
+1000000,"e, suspended fro",0.093,boyerMoore,0.494,0.1020,4.84
+100000,"gregated opinion",0.016,naive,0.865,1.0176,0.85
+100000,"gregated opinion",0.016,kmp,0.558,1.0162,0.55
+100000,"gregated opinion",0.016,boyerMoore,0.380,0.0991,3.84

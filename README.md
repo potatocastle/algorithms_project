@@ -139,7 +139,7 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 | `src/inputs.*` | 직접 작성 | xorshift64\* 의 상수는 Vigna(2014) 논문 값 |
 | `bench/bench.c` · `tests/test_search.c` · `data/gen_data.c` | 직접 작성 | |
 | `tools/plot.py` · `compare_runs.py` · `loc.py` · `env.sh` | 직접 작성 | |
-| `tools/svgchart.py` | **가져와 수정** | [lec-algorithm/hw1-sample-2026](https://github.com/lec-algorithm/hw1-sample-2026) `tools/svgchart.py`. 계열 이름·색, 기울기 계산(양 끝점 → 최소제곱), x축 눈금 형식, 한글 범례 간격을 고침 (`[수정]` 주석) |
+| `tools/svgchart.py` | **가져와 수정** | [lec-algorithm/hw1-sample-2026](https://github.com/lec-algorithm/hw1-sample-2026) `tools/svgchart.py`. 계열 이름·색, 기울기 계산(양 끝점 → 최소제곱), x축 눈금 형식, 한글 범례 간격을 고치고, 그래프별 선 모양·그리는 순서를 정하는 인자를 추가함 (`[수정]` 주석) |
 | `extra/timing_check/*` | 직접 작성 | 측정 방식 검증 실험. 세 방식·입력 생성은 `src/`의 것을 그대로 씀 |
 | `extra/bm_rules/*` | 일부 가져와 수정 | 보조 실험. Charras & Lecroq의 BM·Horspool 코드를 가져와 수정한 부분과 직접 쓴 부분의 구분은 [extra/bm_rules/README.md](extra/bm_rules/README.md)의 출처 표 |
 | `Makefile` | 일부 가져옴 | 샘플 Makefile의 뼈대와 `%.out` 규칙. 측정·그래프 목표는 새로 씀 |

@@ -109,7 +109,7 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 ├── bench/bench.c             # 측정: 시간·비교·메모리·정확성 → 표 또는 CSV
 ├── tests/test_search.c       # 유닛 테스트 (표준 C만)
 ├── data/
-│   ├── moby_dick.txt         # 영어 원문 (Project Gutenberg, 저작권 만료)
+│   ├── moby_dick.txt         # 영어 원문 (NLTK의 Project Gutenberg 말뭉치판, 저작권 만료)
 │   └── gen_data.c            # 측정 입력을 파일로 꺼내는 프로그램
 ├── tools/
 │   ├── plot.py               # CSV → SVG 그래프 + results/summary.md
@@ -150,8 +150,10 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 
 ## 데이터 출처
 
-- `data/moby_dick.txt` — Herman Melville, *Moby Dick* (1851). Project Gutenberg 공개본
-  (NLTK `gutenberg` 말뭉치에 실린 판, 1,242,990바이트, 순수 ASCII). 저작권 만료.
+- `data/moby_dick.txt` — Herman Melville, *Moby Dick* (1851). NLTK Data의 "Project Gutenberg Selections"
+  말뭉치(`gutenberg`)에 실린 `melville-moby_dick.txt`를 바이트 그대로 썼다 (1,242,990바이트, 순수 ASCII).
+  NLTK가 Project Gutenberg의 머리말(라이선스 안내)과 끝 줄을 지운 판이라 gutenberg.org 원본과 같지 않다.
+  저작권 만료. <https://www.nltk.org/nltk_data/>
 - 나머지 입력은 모두 `src/inputs.c`가 고정 씨앗으로 생성한다. 개인정보가 든 데이터는 없다.
 
 ## 환경

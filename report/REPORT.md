@@ -1,6 +1,7 @@
-# 부분 문자열 검색 방식 비교 - 단순 비교/KMP/보이어-무어
+# 부분 문자열 검색 방식 비교:단순 비교/KMP/보이어-무어
 
-2026-2 고급알고리즘 개인프로젝트 · 2026193015 김지성
+2026193015 김지성
+저장소:https://github.com/potatocastle/algorithms_project
 
 > 숫자는 모두 `results/results.csv`에서 왔고,
 > 표는 `make charts`가 만드는 [`results/summary.md`](../results/summary.md)에서 옮겼다.

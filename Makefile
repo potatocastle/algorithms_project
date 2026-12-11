@@ -87,7 +87,7 @@ bench/bench.debug.out: bench/bench.c $(SEARCH_SRC) $(SEARCH_HDR)
 	$(CC) $(DEBUGFLAGS) -Isrc -I$(@D) -o $@ $< $(SEARCH_SRC)
 
 clean:
-	rm -f src/*.out tests/*.out bench/*.out data/*.out extra/bm_rules/*.out
+	rm -f src/*.out tests/*.out bench/*.out data/*.out extra/bm_rules/*.out extra/timing_check/*.out
 
 # ---------------------------------------------------------------------------
 # 보조 실험: 보이어-무어의 두 규칙 분리 (extra/bm_rules/, 본 실험과 별개)
@@ -115,3 +115,21 @@ $(EXTRA_DIR)/test_bm_rules.out: $(EXTRA_DIR)/test_bm_rules.c $(EXTRA_SRC) $(EXTR
 
 $(EXTRA_DIR)/bm_rules_bench.out: $(EXTRA_DIR)/bm_rules_bench.c $(EXTRA_SRC) $(EXTRA_HDR)
 	$(CC) $(CFLAGS) -Isrc -I$(EXTRA_DIR) -o $@ $(EXTRA_DIR)/bm_rules_bench.c $(EXTRA_SRC)
+
+# ---------------------------------------------------------------------------
+# 측정 방식 검증 실험 (extra/timing_check/): 작은 n을 같은 텍스트로 반복해 재는
+# 본 실험의 방식이 분기 예측 때문에 시간을 낮게 재는지 확인한다.
+#   make extra-timing   측정 → extra/timing_check/results/ (약 10초)
+# ---------------------------------------------------------------------------
+TIMING_DIR = extra/timing_check
+
+.PHONY: extra-timing
+
+extra-timing: $(TIMING_DIR)/timing_check.out
+	@mkdir -p $(TIMING_DIR)/results
+	@sh tools/env.sh > $(TIMING_DIR)/results/env.txt
+	./$(TIMING_DIR)/timing_check.out > $(TIMING_DIR)/results/timing_check.csv
+	@python3 $(TIMING_DIR)/plot_timing.py
+
+$(TIMING_DIR)/timing_check.out: $(TIMING_DIR)/timing_check.c $(SEARCH_SRC) $(SEARCH_HDR)
+	$(CC) $(CFLAGS) -Isrc -o $@ $(TIMING_DIR)/timing_check.c $(SEARCH_SRC)

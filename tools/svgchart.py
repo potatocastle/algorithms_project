@@ -7,6 +7,8 @@
 # │      (log–log 기울기로 증가 차수를 추정하는 것이 이 프로젝트의 기준이라)  │
 # │   3. line_chart에 xtick_fmt 인자 추가 (m 축은 콤마 없이 찍으려고)          │
 # │   4. 범례 간격: 한글은 글자당 폭을 더 크게 잡음 (한글 범례가 겹쳐서)       │
+# │   5. line_chart에 styles(그래프별 선 모양)·front(나중에 그릴 계열) 인자 추가 │
+# │      (값이 겹치는 두 선이 서로 가리지 않게 하려고)                          │
 # │ 나머지(그리기 도구 전부)는 원본 그대로다.                                 │
 # └──────────────────────────────────────────────────────────────────────────┘
 """SVG 그래프를 손으로 그리는 아주 작은 도구 — 표준 모듈만 쓴다.
@@ -134,9 +136,9 @@ class Canvas:
         return path
 
 
-def _legend(canvas, names, x, y):
+def _legend(canvas, names, x, y, styles=None):
     for name in names:
-        color, dash = style_for(name)
+        color, dash = (styles or {}).get(name) or style_for(name)  # [수정] 5
         canvas.line(x, y - 4, x + 22, y - 4, stroke=color, width=2.4, dash=dash)
         canvas.dot(x + 11, y - 4, color, r=3)
         canvas.text(x + 28, y, name, size=11.5)
@@ -155,7 +157,7 @@ def loglog_slope(xs, ys):
 
 def line_chart(path, title, subtitle, xs, series, xlabel, ylabel,
                log_axes=True, annotate_slope=None, vline=None, vline_label="",
-               xtick_fmt="{:,}"):
+               xtick_fmt="{:,}", styles=None, front=()):
     """꺾은선. log_axes면 양쪽 축이 로그다.
 
     같은 자료를 두 축으로 그리면 서로 다른 것이 보인다. 선형은 **격차의 크기**를,
@@ -213,8 +215,11 @@ def line_chart(path, title, subtitle, xs, series, xlabel, ylabel,
     c.text((L + W - R) / 2, H - 14, xlabel, size=11.5, fill=MUTED, anchor="middle")
     c.text(20, T - 14, ylabel, size=11.5, fill=MUTED)
 
-    for name, values in series.items():
-        color, dash = style_for(name)
+    styles = styles or {}  # [수정] 5
+    order = [n for n in series if n not in front] + [n for n in front if n in series]
+    for name in order:
+        values = series[name]
+        color, dash = styles.get(name) or style_for(name)
         points = [(px(x), py(v)) for x, v in zip(xs, values) if v > 0]
         c.polyline(points, color, dash)
         for x, y in points:
@@ -225,7 +230,7 @@ def line_chart(path, title, subtitle, xs, series, xlabel, ylabel,
             c.text(ex - 6, ey - 11, f"기울기 {slope:.2f}", size=11,
                    fill=color, anchor="end", weight="600")
 
-    _legend(c, list(series), L, H - 30)
+    _legend(c, list(series), L, H - 30, styles)
     return c.save(path)
 
 

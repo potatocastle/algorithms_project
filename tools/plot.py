@@ -103,17 +103,21 @@ def charts(ix, nocount_ix):
         for which in (0, 1):
             p = pat_of(text, which)
             series = {a: [get(ix, text, p, NMAX, m, a)["compares_per_n"] for m in MS] for a in ALGOS}
+            # 4.3절 그래프(영어·무작위)는 naive와 kmp의 값이 거의 같아 선이 겹친다.
+            # naive를 점선으로 바꾸고 kmp 위에 그려 둘 다 보이게 한다.
+            overlap = dict(styles={"naive": ("#0072B2", "1.5 4.5")}, front=("naive",)) \
+                if (text, p) == ("english", "random") else {}
             out.append(svgchart.line_chart(
                 RES / f"m-compares-{text}-{p}.svg",
                 f"m을 키우며 — {TEXT_LABEL[text]}, {'잘라낸' if which == 0 else '무작위'} 패턴 (n = 10⁶)",
                 "비교 횟수 / n. 1 미만이면 모든 글자를 보지 않고 건너뛴 것",
-                MS, series, "패턴 길이 m", "비교 / n", annotate_slope=False, xtick_fmt="{}"))
+                MS, series, "패턴 길이 m", "비교 / n", annotate_slope=False, xtick_fmt="{}", **overlap))
             series = {a: [ms_(get(ix, text, p, NMAX, m, a)["median_ns"]) for m in MS] for a in ALGOS}
             out.append(svgchart.line_chart(
                 RES / f"m-time-{text}-{p}.svg",
                 f"m을 키우며 — {TEXT_LABEL[text]}, {'잘라낸' if which == 0 else '무작위'} 패턴 (n = 10⁶)",
                 "실행 시간 중앙값 (전처리 + 검색)",
-                MS, series, "패턴 길이 m", "시간(ms)", annotate_slope=False, xtick_fmt="{}"))
+                MS, series, "패턴 길이 m", "시간(ms)", annotate_slope=False, xtick_fmt="{}", **overlap))
 
     # 5) 알파벳 크기 (H2): n = 10^6, m = 64, 잘라낸 패턴
     groups = ["binary", "dna", "english"]

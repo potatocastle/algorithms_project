@@ -7,7 +7,7 @@
 입력·같은 시계·같은 정확성 검사**로 비교한다.
 
 - 측정 요약 (자동 생성): [results/summary.md](results/summary.md)
-- 보고서: [report/REPORT.md](report/REPORT.md) · 제출용 PDF [report/REPORT.pdf](report/REPORT.pdf) (`sh tools/pdf/build_pdf.sh`로 다시 만듦)
+- 보고서: [report/REPORT.md](report/REPORT.md)
 - 원본 측정값: [results/results.csv](results/results.csv) · 측정 환경: [results/env.txt](results/env.txt)
 - 보조 실험 (본 실험과 별개): [extra/bm_rules/README.md](extra/bm_rules/README.md) — 보이어-무어의 두 규칙을 따로 잼
 - 측정 방식 검증 실험: [extra/timing_check/README.md](extra/timing_check/README.md) — 작은 n의 시간이 분기 예측 때문에 낮게 재였음을 확인
@@ -121,7 +121,7 @@ boyerMoore         65.40          11237      0.011      6144         0  yes
 │   └── env.sh                # 측정 환경 기록
 ├── results/                  # 측정 CSV · 그래프 · 요약 표
 ├── report/
-│   ├── REPORT.md · REPORT.pdf # 보고서 (PDF는 tools/pdf/build_pdf.sh로 생성)
+│   ├── REPORT.md             # 보고서
 │   └── screens/              # 실행 화면: 출력 원문(.txt)과 그것을 옮긴 이미지(.png)
 ├── extra/bm_rules/           # 보조 실험: 보이어-무어 두 규칙 분리 (자체 README·결과)
 ├── extra/timing_check/       # 측정 방식 검증 실험 (자체 README·결과)

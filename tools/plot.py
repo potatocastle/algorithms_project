@@ -127,7 +127,7 @@ def charts(ix, nocount_ix):
         out.append(svgchart.grouped_bar_chart(
             RES / f"{fname}.svg",
             "알파벳 크기에 따라 (n = 10⁶, m = 64, 잘라낸 패턴)",
-            "σ = 2 · 4 · (영어 약 70)",
+            "글자 종류 σ = 2 · 4 · 82(영어)",
             ["2글자 σ=2", "DNA σ=4", "영어"], series, label, value_label=fmt))
 
     # 6) H4: 비교 횟수 순위와 시간 순위 (n = 10^6, m = 4)

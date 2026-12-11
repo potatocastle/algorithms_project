@@ -15,7 +15,7 @@
 typedef enum TextKind {
     TEXT_BINARY,  /* {0,1} 균등 무작위 — 작은 알파벳 (σ = 2) */
     TEXT_DNA,     /* {A,C,G,T} 균등 무작위 (σ = 4) */
-    TEXT_ENGLISH, /* 영어 원문: Moby Dick (Project Gutenberg, 저작권 만료) 앞부분 */
+    TEXT_ENGLISH, /* 영어 원문: Moby Dick (NLTK의 Project Gutenberg 말뭉치판, 저작권 만료) 앞부분 */
     TEXT_WORST,   /* T = aⁿ */
     TEXT_KIND_COUNT
 } TextKind;

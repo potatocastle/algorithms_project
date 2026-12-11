@@ -437,7 +437,10 @@ KMP의 "텍스트 포인터가 뒤로 가지 않는다"는 성질이 그대로 �
   <https://www-igm.univ-mlv.fr/~lecroq/string/node18.html>
 - R. N. Horspool, "Practical fast searching in strings", Software: Practice and Experience 10(6), 1980
 - lec-algorithm/hw1-sample-2026 — 저장소 구성, `tools/svgchart.py`(가져와 수정), Makefile 뼈대
-- Project Gutenberg, H. Melville, *Moby Dick* — 영어 원문 데이터
+- H. Melville, *Moby Dick* (1851) — 영어 원문 데이터 (`data/moby_dick.txt`). Project Gutenberg 전자책을 NLTK Data가
+  정리한 "Project Gutenberg Selections" 말뭉치(`gutenberg`)의 `melville-moby_dick.txt`를 바이트 그대로 썼다
+  (1,242,990바이트, 순수 ASCII). 이 판은 NLTK가 Project Gutenberg의 머리말(라이선스 안내)과 끝 줄을 지운 것으로,
+  gutenberg.org 원본과 같지 않다(말뭉치에 딸린 README). 작품은 저작권이 만료되었다. <https://www.nltk.org/nltk_data/>
 
 **AI 사용 내역**
 

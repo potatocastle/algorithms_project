@@ -1,0 +1,45 @@
+$ grep -m1 "model name" /proc/cpuinfo
+model name	: 12th Gen Intel(R) Core(TM) i5-1240P
+$ make test
+cc -std=c11 -Wall -Wextra -O2 -Isrc -o tests/test_search.out tests/test_search.c src/search.c src/naive.c src/kmp.c src/boyer_moore.c src/inputs.c
+ok    naive       발표 예시 ABAC → [2, 8]
+ok    kmp         발표 예시 ABAC → [2, 8]
+ok    boyerMoore  발표 예시 ABAC → [2, 8]
+ok    naive       겹치는 출현 aa in aaaa
+ok    kmp         겹치는 출현 aa in aaaa
+ok    boyerMoore  겹치는 출현 aa in aaaa
+ok    naive       패턴 = 텍스트
+ok    kmp         패턴 = 텍스트
+ok    boyerMoore  패턴 = 텍스트
+ok    naive       패턴이 텍스트보다 길다
+ok    kmp         패턴이 텍스트보다 길다
+ok    boyerMoore  패턴이 텍스트보다 길다
+ok    naive       빈 패턴은 0개 (공통 규약)
+ok    kmp         빈 패턴은 0개 (공통 규약)
+ok    boyerMoore  빈 패턴은 0개 (공통 규약)
+ok    naive       없는 패턴
+ok    kmp         없는 패턴
+ok    boyerMoore  없는 패턴
+ok    naive       처음과 끝
+ok    kmp         처음과 끝
+ok    boyerMoore  처음과 끝
+ok    naive       높은 바이트 \xC3\xA9
+ok    kmp         높은 바이트 \xC3\xA9
+ok    boyerMoore  높은 바이트 \xC3\xA9
+ok    kmp         LPS 표 (ABABCABAB)
+ok    naive       최악 입력 비교 = (n-m+1)·m
+ok    kmp         검색 비교 <= 2n
+ok    kmp         메모리 = m * sizeof(size_t)
+ok    boyerMoore  없는 글자 패턴: 비교 = floor(n/m)
+ok    naive       메모리 0
+ok    naive       무작위 2글자 300회
+ok    kmp         무작위 2글자 300회
+ok    boyerMoore  무작위 2글자 300회
+ok    naive       무작위 DNA 300회
+ok    kmp         무작위 DNA 300회
+ok    boyerMoore  무작위 DNA 300회
+ok    naive       무작위 영문 300회
+ok    kmp         무작위 영문 300회
+ok    boyerMoore  무작위 영문 300회
+
+39 checks, 0 failures

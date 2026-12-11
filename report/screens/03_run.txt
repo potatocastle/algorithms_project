@@ -1,0 +1,222 @@
+$ make run
+=== 부분 문자열 검색 비교: 단순 비교 · KMP · 보이어-무어 ===
+시간 = 전처리 + 검색, 10회 중앙값.  compares = 전처리 + 검색 문자 비교.
+extra = 전처리 테이블 바이트.  ok = strstr 반복 결과와 위치 목록이 같은가.
+(n = 1000000 조합만 보인다. 전부는 --all, CSV는 --csv)
+
+[binary / extract]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4628.13        1876010      1.876         0     62299  yes
+kmp              4078.93        1313187      1.313        32     62299  yes
+boyerMoore       3412.92         849407      0.849      2112     62299  yes
+
+[binary / random]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4610.85        1874639      1.875         0     62292  yes
+kmp              4497.36        1437789      1.438        32     62292  yes
+boyerMoore       4344.68        1062337      1.062      2112     62292  yes
+
+[binary / extract]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4810.83        2000992      2.001         0        13  yes
+kmp              4114.73        1403461      1.403       128        13  yes
+boyerMoore       1919.15         467273      0.467      2304        13  yes
+
+[binary / random]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4643.22        1998291      1.998         0        14  yes
+kmp              4261.47        1458946      1.459       128        14  yes
+boyerMoore       2612.18         621325      0.621      2304        14  yes
+
+[binary / extract]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4854.94        2001723      2.002         0         1  yes
+kmp              4022.04        1405992      1.406       512         1  yes
+boyerMoore       1077.62         278087      0.278      3072         1  yes
+
+[binary / random]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4919.21        1999838      2.000         0         0  yes
+kmp              4190.15        1366264      1.366       512         0  yes
+boyerMoore       1453.93         379552      0.380      3072         0  yes
+
+[binary / extract]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4727.20        1998949      1.999         0         1  yes
+kmp              4183.66        1398715      1.399      2048         1  yes
+boyerMoore        944.90         239435      0.239      6144         1  yes
+
+[binary / random]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4859.10        2000902      2.001         0         0  yes
+kmp              4139.10        1437075      1.437      2048         0  yes
+boyerMoore        681.88         170629      0.171      6144         0  yes
+
+[dna / extract]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            3181.20        1327779      1.328         0      3831  yes
+kmp              3105.11        1242158      1.242        32      3831  yes
+boyerMoore       2242.36         507368      0.507      2112      3831  yes
+
+[dna / random]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            3220.73        1327959      1.328         0      3999  yes
+kmp              3195.95        1245773      1.246        32      3999  yes
+boyerMoore       2084.23         471742      0.472      2112      3999  yes
+
+[dna / extract]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            2810.20        1332930      1.333         0         1  yes
+kmp              2791.39        1234095      1.234       128         1  yes
+boyerMoore       1403.02         313682      0.314      2304         1  yes
+
+[dna / random]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            3133.16        1332835      1.333         0         0  yes
+kmp              3186.14        1249777      1.250       128         0  yes
+boyerMoore        958.61         216036      0.216      2304         0  yes
+
+[dna / extract]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            3140.26        1333248      1.333         0         1  yes
+kmp              3272.82        1249878      1.250       512         1  yes
+boyerMoore        748.14         159461      0.159      3072         1  yes
+
+[dna / random]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            3090.25        1333200      1.333         0         0  yes
+kmp              3285.98        1249654      1.250       512         0  yes
+boyerMoore        759.61         164141      0.164      3072         0  yes
+
+[dna / extract]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            2770.13        1332834      1.333         0         1  yes
+kmp              2795.60        1234318      1.234      2048         1  yes
+boyerMoore        468.76         104210      0.104      6144         1  yes
+
+[dna / random]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            2689.13        1334445      1.334         0         0  yes
+kmp              2779.85        1234398      1.234      2048         0  yes
+boyerMoore        553.87         120667      0.121      6144         0  yes
+
+[english / extract]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1097.27        1057607      1.058         0       422  yes
+kmp              1004.38        1049858      1.050        32       422  yes
+boyerMoore       1097.40         283959      0.284      2112       422  yes
+
+[english / random]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             737.34        1022698      1.023         0         0  yes
+kmp               598.93        1018164      1.018        32         0  yes
+boyerMoore       1101.60         284793      0.285      2112         0  yes
+
+[english / extract]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1449.58        1097936      1.098         0         1  yes
+kmp              1443.74        1093228      1.093       128         1  yes
+boyerMoore        432.99         102041      0.102      2304         1  yes
+
+[english / random]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1218.82        1060712      1.061         0         0  yes
+kmp              1089.28        1060730      1.061       128         0  yes
+boyerMoore        326.11          77451      0.077      2304         0  yes
+
+[english / extract]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             630.88        1012585      1.013         0         1  yes
+kmp               494.63        1012271      1.012       512         1  yes
+boyerMoore        241.68          51932      0.052      3072         1  yes
+
+[english / random]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             762.66        1018096      1.018         0         0  yes
+kmp               567.85        1018225      1.018       512         0  yes
+boyerMoore        154.55          30904      0.031      3072         0  yes
+
+[english / extract]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             693.77        1020578      1.021         0         1  yes
+kmp               577.98        1017714      1.018      2048         1  yes
+boyerMoore        147.04          32109      0.032      6144         1  yes
+
+[english / random]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             823.52        1017204      1.017         0         0  yes
+kmp               570.36        1017730      1.018      2048         0  yes
+boyerMoore         59.81          11237      0.011      6144         0  yes
+
+[worst / a^(m-1)b]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1250.85        3999988      4.000         0         0  yes
+kmp              1409.60        2000002      2.000        32         0  yes
+boyerMoore       3953.48        1000000      1.000      2112         0  yes
+
+[worst / ba^(m-1)]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             831.96         999997      1.000         0         0  yes
+kmp               345.90        1000003      1.000        32         0  yes
+boyerMoore       1015.72        1000005      1.000      2112         0  yes
+
+[worst / a^(m-1)b]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            5354.25       15999760     16.000         0         0  yes
+kmp              1386.56        2000014      2.000       128         0  yes
+boyerMoore       3792.72        1000000      1.000      2304         0  yes
+
+[worst / ba^(m-1)]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             805.74         999985      1.000         0         0  yes
+kmp               345.03        1000015      1.000       128         0  yes
+boyerMoore        356.02        1000029      1.000      2304         0  yes
+
+[worst / a^(m-1)b]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive           20377.15       63995968     63.996         0         0  yes
+kmp              1409.93        2000062      2.000       512         0  yes
+boyerMoore       3909.94        1000000      1.000      3072         0  yes
+
+[worst / ba^(m-1)]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             637.73         999937      1.000         0         0  yes
+kmp               342.98        1000063      1.000       512         0  yes
+boyerMoore        548.02        1000125      1.000      3072         0  yes
+
+[worst / a^(m-1)b]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive           73596.58      255934720    255.935         0         0  yes
+kmp              1429.49        2000254      2.000      2048         0  yes
+boyerMoore       3802.98        1000000      1.000      6144         0  yes
+
+[worst / ba^(m-1)]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive             820.87         999745      1.000         0         0  yes
+kmp               350.93        1000255      1.000      2048         0  yes
+boyerMoore        423.18        1000445      1.000      6144         0  yes
+
+[worst / a^m]  n = 1000000, m = 4
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            1200.03        3999988      4.000         0    999997  yes
+kmp               569.47        1000003      1.000        32    999997  yes
+boyerMoore       1225.29        3999991      4.000      2112    999997  yes
+
+[worst / a^m]  n = 1000000, m = 16
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive            4453.06       15999760     16.000         0    999985  yes
+kmp               640.31        1000015      1.000       128    999985  yes
+boyerMoore       4457.26       15999775     16.000      2304    999985  yes
+
+[worst / a^m]  n = 1000000, m = 64
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive           28632.60       63995968     63.996         0    999937  yes
+kmp               753.21        1000063      1.000       512    999937  yes
+boyerMoore      25347.72       63996031     63.996      3072    999937  yes
+
+[worst / a^m]  n = 1000000, m = 256
+algo            time(us)       compares      cmp/n  extra(B)   matches   ok
+naive           78107.65      255934720    255.935         0    999745  yes
+kmp               852.68        1000255      1.000      2048    999745  yes
+boyerMoore      99193.80      255934975    255.935      6144    999745  yes
+정확성: 모두 일치 (불일치 0건)

@@ -1,0 +1,25 @@
+$ make extra-test
+cc -std=c11 -Wall -Wextra -O2 -Isrc -Iextra/bm_rules -o extra/bm_rules/test_bm_rules.out extra/bm_rules/test_bm_rules.c extra/bm_rules/bm_variants.c src/search.c src/naive.c src/kmp.c src/boyer_moore.c src/inputs.c
+ok    bmFull          ABAC → [2, 8]
+ok    bmFull          겹치는 출현 aa in aaaa
+ok    badCharOnly     ABAC → [2, 8]
+ok    badCharOnly     겹치는 출현 aa in aaaa
+ok    goodSuffixOnly  ABAC → [2, 8]
+ok    goodSuffixOnly  겹치는 출현 aa in aaaa
+ok    horspool        ABAC → [2, 8]
+ok    horspool        겹치는 출현 aa in aaaa
+ok    bmFull          무작위 2글자 300회
+ok    badCharOnly     무작위 2글자 300회
+ok    goodSuffixOnly  무작위 2글자 300회
+ok    horspool        무작위 2글자 300회
+ok    bmFull          무작위 DNA 300회
+ok    badCharOnly     무작위 DNA 300회
+ok    goodSuffixOnly  무작위 DNA 300회
+ok    horspool        무작위 DNA 300회
+ok    bmFull          무작위 영문 300회
+ok    badCharOnly     무작위 영문 300회
+ok    goodSuffixOnly  무작위 영문 300회
+ok    horspool        무작위 영문 300회
+ok    bmFull          본 실험 boyerMoore와 비교 횟수까지 동일 (200회)
+
+21 checks, 0 failures
